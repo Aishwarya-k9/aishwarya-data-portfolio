@@ -1,15 +1,45 @@
-Welcome to your new dbt project!
+# E-Commerce Analytics Pipeline
 
-### Using the starter project
+A production-style data pipeline built with dbt (Data Build Tool) and DuckDB, 
+demonstrating modern analytics engineering practices.
 
-Try running the following commands:
-- dbt run
-- dbt test
+## What This Project Does
 
+Transforms raw e-commerce data (customers and orders) into clean, tested, 
+and documented analytical models ready for business intelligence tools.
 
-### Resources:
-- Learn more about dbt [in the docs](https://docs.getdbt.com/docs/introduction)
-- Check out [Discourse](https://discourse.getdbt.com/) for commonly asked questions and answers
-- Join the [chat](https://community.getdbt.com/) on Slack for live discussions and support
-- Find [dbt events](https://events.getdbt.com) near you
-- Check out [the blog](https://blog.getdbt.com/) for the latest news on dbt's development and best practices
+## Pipeline Architecture
+
+raw data → staging models → mart models
+
+- **Staging:** Cleans and renames raw source tables
+- **Marts:** Joins and aggregates data to answer business questions
+
+## Models
+
+| Model | Layer | Description |
+|---|---|---|
+| `stg_customers` | Staging | Cleaned customer data |
+| `stg_orders` | Staging | Cleaned order data |
+| `customer_orders` | Mart | One row per customer with total orders and lifetime value |
+
+## Data Quality Tests
+
+Every model has automated tests enforcing:
+- No duplicate primary keys
+- No null values on critical columns
+
+## Tech Stack
+
+- **dbt Core** — data transformation and testing
+- **DuckDB** — local analytical database
+- **Git** — version control
+
+## How to Run
+
+```bash
+pip install dbt-duckdb
+dbt seed      # load raw data
+dbt build     # run models + tests
+dbt docs generate && dbt docs serve  # view documentation
+```
